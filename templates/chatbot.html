@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}AI Chatbot{% endblock %}
+
+{% block content %}
+<h1>AI Chatbot</h1>
+<div class="chat-container" id="chatContainer"></div>
+<form method="POST" id="chatForm">
+    <input type="text" name="message" placeholder="Type your message..." required>
+    <button type="submit">Send</button>
+</form>
+{% endblock %}

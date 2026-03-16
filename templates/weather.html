@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Checker{% endblock %}
+
+{% block content %}
+<h1>Weather Checker</h1>
+<form method="POST">
+    <input type="text" name="city" placeholder="Enter city" value="{{ weather_data.city if weather_data else '' }}">
+    <button type="submit">Get Weather</button>
+</form>
+<div class="weather-data">
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% elif weather_data %}
+        <p>City: {{ weather_data.city }}</p>
+        <p>Temperature: {{ weather_data.temperature }}°C</p>
+        <p>Humidity: {{ weather_data.humidity }}%</p>
+        <p>Description: {{ weather_data.description }}</p>
+        <p>Wind Speed: {{ weather_data.wind_speed }} m/s</p>
+    {% else %}
+        <p>No data available.</p>
+    {% endif %}
+</div>
+<h3>Weather History</h3>
+<ul>
+{% for record in history_data %}
+  <li>{{ record[0] }} - {{ record[1] }}: {{ record[2]}}°C, {{ record[3]}}% humidity, {{ record[4]}}, {{ record[5]}} m/s</li>
+{% endfor %}
+</ul>
+{% endblock %}

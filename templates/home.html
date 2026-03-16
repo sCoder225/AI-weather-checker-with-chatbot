@@ -1,0 +1,47 @@
+<!-- Updated home.html -->
+{% extends "base.html" %}
+
+{% block title %}ClimAI{% endblock %}
+
+{% block content %}
+<div class="app-container">
+    <div class="app-title">ClimAI</div>
+    <!-- Weather Checker Section -->
+    <section class="weather-section">
+        <h2>🌡️ Weather Checker</h2>
+        <form id="weatherForm">
+            <input type="text" name="city" placeholder="Enter city" value="{{ weather_data.city if weather_data else '' }}">
+            <button type="submit">Get Weather</button>
+        </form>
+        <div class="weather-data">
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% elif weather_data %}
+                <p>City: {{ weather_data.city }}</p>
+                <p>Temperature: {{ weather_data.temperature }}°C</p>
+                <p>Humidity: {{ weather_data.humidity }}%</p>
+                <p>Description: {{ weather_data.description }}</p>
+                <p>Wind Speed: {{ weather_data.wind_speed }} m/s</p>
+            {% else %}
+                <p>No weather data available.</p>
+            {% endif %}
+        </div>
+        <h3>Weather History</h3>
+        <ul class="history-list">
+        {% for record in history_data %}
+            <li>{{ record[1] }} - {{ record[0] }}: {{ record[2]}}°C, {{ record[3]}}% humidity, {{ record[4]}}, {{ record[5]}} m/s</li>
+        {% endfor %}
+        </ul>
+    </section>
+
+    <!-- AI Chatbot Section -->
+    <section class="ai-section">
+        <h2>🤖 AI Chatbot</h2>
+        <div class="chat-container" id="chatContainer"></div>
+        <form id="chatForm">
+            <input type="text" name="message" placeholder="Type your message..." required>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

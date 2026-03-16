@@ -1,0 +1,12 @@
+<!-- weather_snippet.html (new template for weather AJAX response) -->
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% elif weather_data %}
+    <p>City: {{ weather_data.city }}</p>
+    <p>Temperature: {{ weather_data.temperature }}°C</p>
+    <p>Humidity: {{ weather_data.humidity }}%</p>
+    <p>Description: {{ weather_data.description }}</p>
+    <p>Wind Speed: {{ weather_data.wind_speed }} m/s</p>
+{% else %}
+    <p>No data available.</p>
+{% endif %}
